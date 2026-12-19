@@ -170,9 +170,12 @@ largest part of the total, and its share, e.g. "medium (96% from one stated figu
 "Where Crukx fits" defaults to "none". Fill it only where Crukx's product addresses that exact finding, and
 attribute the claim to Crukx, since you cannot verify it here:
 
-- Crash, preemption or restart of a running vLLM generation: Crukx captures and restores in-flight state so
-  the generation continues instead of replaying (Crukx reports a 2.3 ms restore with byte-identical output on
-  Qwen2.5-0.5B, vLLM 0.8.5, one RTX 3090; larger models and batched serving not yet shown).
+- Crash, preemption or restart of a running vLLM generation: Crukx Preserve is research that aims to restore
+  in-flight state so the generation continues instead of replaying. It is not a product yet and its early
+  results are unpublished: say "research, not available", never a number.
+- A multi-step AI workflow or agent pipeline that reruns finished steps after a failure (application code,
+  not the GPU): the Crukx SDK (available, developer preview) saves each finished step so a rerun repeats
+  only unfinished work.
 - Many fine-tunes stored as full copies of one base: Crukx stores exact deltas from the base (Crukx reports
   3.61× smaller on Qwen2.5-14B → Instruct).
 
